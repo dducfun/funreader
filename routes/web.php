@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Auth;
 
 // The "+" near the role means "which has this privilege or more" [admin > manager > editor > checker > user]
 
-Route::prefix('admin')->middleware("log.request")->group(function () {
+Route::prefix('adminfuncheck')->middleware("log.request")->group(function () {
     Route::middleware("log.request")->group(function() {
         Auth::routes(['register' => (bool) config('settings.registration_enabled')]);
     });

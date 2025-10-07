@@ -391,7 +391,7 @@ class Chapter extends Model {
                     'field' => 'language',
                     'label' => 'Language',
                     'hint' => 'Select the language of this chapter',
-                    'options' => ['en', 'es', 'fr', 'it', 'pt', 'jp',],
+                    'options' => ['en', 'vn'],
                     'selected' => config('settings.default_language'),
                     'required' => 1,
                 ],

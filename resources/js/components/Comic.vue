@@ -181,18 +181,18 @@
                     <div class="col-auto text-sm-center pe-0 order-0 overflow-hidden">
                         <span :class="'cursor-pointer fa fa-eye' + (getViewed(chapter.slug_lang_vol_ch_sub) ? '' : '-slash') + ' fa-fw'"
                               :title="'Mark as ' + (getViewed(chapter.slug_lang_vol_ch_sub) ? 'unread' : 'read')" @click="setViewed(chapter.slug_lang_vol_ch_sub)"></span>
-                        <a v-if="chapter.chapter_download !== null" :href="reader.API_BASE_URL + chapter.chapter_download">
-                            <span class="fa fa-download fa-fw ps-sm-1" title="Direct download"></span>
-                        </a>
-                        <span v-else class="fa fa-download fa-fw text-secondary ps-sm-1" title="Direct download unavailable"></span>
-                        <a v-if="chapter.download_link !== null" :href="chapter.download_link" target="_blank">
-                            <span class="fa fa-cloud-download-alt fa-fw" title="External download"></span>
-                        </a>
-                        <span v-else class="fa fa-cloud-download-alt fa-fw text-secondary" title="External download unavailable"></span>
-                        <a v-if="chapter.pdf !== null" :href="reader.API_BASE_URL + chapter.pdf">
-                            <span class="fa fa-file-pdf fa-fw" title="PDF"></span>
-                        </a>
-                        <span v-else class="fa fa-file-pdf fa-fw text-secondary" title="PDF unavailable"></span>
+<!--                        <a v-if="chapter.chapter_download !== null" :href="reader.API_BASE_URL + chapter.chapter_download">-->
+<!--                            <span class="fa fa-download fa-fw ps-sm-1" title="Direct download"></span>-->
+<!--                        </a>-->
+<!--                        <span v-else class="fa fa-download fa-fw text-secondary ps-sm-1" title="Direct download unavailable"></span>-->
+<!--                        <a v-if="chapter.download_link !== null" :href="chapter.download_link" target="_blank">-->
+<!--                            <span class="fa fa-cloud-download-alt fa-fw" title="External download"></span>-->
+<!--                        </a>-->
+<!--                        <span v-else class="fa fa-cloud-download-alt fa-fw text-secondary" title="External download unavailable"></span>-->
+<!--                        <a v-if="chapter.pdf !== null" :href="reader.API_BASE_URL + chapter.pdf">-->
+<!--                            <span class="fa fa-file-pdf fa-fw" title="PDF"></span>-->
+<!--                        </a>-->
+<!--                        <span v-else class="fa fa-file-pdf fa-fw text-secondary" title="PDF unavailable"></span>-->
                     </div>
                     <div class="col-sm-5 col-7 text-start order-1 text-truncate">
                         <span class="chapter">
@@ -226,39 +226,39 @@
 
         <div id="comic_bottom_html" class="text-center"></div>
 
-        <div v-if="Object.keys(comic.volume_downloads).length" class="card mt-3">
-            <div class="card-header">
-                <div class="row">
-                    <div class="col-sm-12 pt-2">
-                        <span class="fas fa-book-reader fa-fw"></span>
-                        {{ reader.__('Volume downloads') }}
-                    </div>
-                </div>
-            </div>
-            <div class="card-body">
+<!--        <div v-if="Object.keys(comic.volume_downloads).length" class="card mt-3">-->
+<!--            <div class="card-header">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-sm-12 pt-2">-->
+<!--                        <span class="fas fa-book-reader fa-fw"></span>-->
+<!--                        {{ reader.__('Volume downloads') }}-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
 
-                <div class="row border-bottom py-1 d-sm-flex d-none">
-                    <div class="col-sm-auto text-center pe-0">
-                        <span class="fa fa-download fa-fw ps-sm-1" title="Direct download"></span>
-                    </div>
-                    <div class="col-10 text-start">{{ reader.__('Filename') }}</div>
-                </div>
+<!--                <div class="row border-bottom py-1 d-sm-flex d-none">-->
+<!--                    <div class="col-sm-auto text-center pe-0">-->
+<!--                        <span class="fa fa-download fa-fw ps-sm-1" title="Direct download"></span>-->
+<!--                    </div>-->
+<!--                    <div class="col-10 text-start">{{ reader.__('Filename') }}</div>-->
+<!--                </div>-->
 
-                <div v-for="(download, volume) in comic.volume_downloads" class="row flex-sm-nowrap text-truncate border-bottom py-1 item">
-                    <div class="col-auto text-sm-center pe-0 order-0 overflow-hidden">
-                        <a :href="reader.API_BASE_URL + download">
-                            <span class="fa fa-download fa-fw ps-sm-1" title="Direct download"></span>
-                        </a>
-                    </div>
-                    <div class="col-10 text-start order-1 overflow-hidden">
-                        <span class="chapter">
-                            <a :href="reader.API_BASE_URL + download">{{ volume }}</a>
-                        </span>
-                    </div>
-                </div>
+<!--                <div v-for="(download, volume) in comic.volume_downloads" class="row flex-sm-nowrap text-truncate border-bottom py-1 item">-->
+<!--                    <div class="col-auto text-sm-center pe-0 order-0 overflow-hidden">-->
+<!--                        <a :href="reader.API_BASE_URL + download">-->
+<!--                            <span class="fa fa-download fa-fw ps-sm-1" title="Direct download"></span>-->
+<!--                        </a>-->
+<!--                    </div>-->
+<!--                    <div class="col-10 text-start order-1 overflow-hidden">-->
+<!--                        <span class="chapter">-->
+<!--                            <a :href="reader.API_BASE_URL + download">{{ volume }}</a>-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
 
-            </div>
-        </div>
+<!--            </div>-->
+<!--        </div>-->
         <popup :popupData="popupData" ></popup>
     </div>
     <div v-else ref="notfound"></div>

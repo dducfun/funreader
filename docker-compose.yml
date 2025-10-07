@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+    funreader_app:
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+        container_name: funreader_app
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+        networks:
+            - funreader_network
+
+    funreader_nginx:
+        image: nginx:stable
+        container_name: funreader_nginx
+        ports:
+            - "8080:80"
+        volumes:
+            - ./:/var/www/html
+            - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf
+        depends_on:
+            - funreader_app
+        networks:
+            - funreader_network
+
+networks:
+    funreader_network:
+        driver: bridge
